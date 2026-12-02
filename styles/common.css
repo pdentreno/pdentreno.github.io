@@ -1,15 +1,107 @@
 :root {
   color-scheme: dark;
   --bg: #111315;
+  --ambient-glow: rgba(240, 138, 60, 0.10);
   --surface: #191c1f;
   --surface-raised: #202428;
   --line: #343a3f;
   --accent: #f08a3c;
   --accent-soft: rgba(240, 138, 60, 0.62);
+  --accent-contrast: #21170f;
+  --accent-hover: #ff9b50;
+  --accent-focus: rgba(240, 138, 60, 0.16);
+  --accent-shadow: rgba(240, 138, 60, 0.18);
+  --timer-control-background: #000;
+  --reset-hover-text: #000;
+  --control-background: rgba(25, 28, 31, 0.88);
+  --panel-background: rgba(25, 28, 31, 0.84);
+  --card-start: rgba(32, 36, 40, 0.96);
+  --card-end: rgba(25, 28, 31, 0.96);
+  --card-hover-start: #24292d;
+  --card-hover-end: #1b1e21;
+  --card-hover-line: rgba(240, 138, 60, 0.72);
   --text: #f4f2ed;
   --muted: #a4a9ad;
   --danger: #ff7770;
   --radius: 14px;
+}
+
+html[data-theme="christmas"] {
+  --bg: #101914;
+  --ambient-glow: rgba(198, 226, 211, 0.12);
+  --surface: #18251e;
+  --surface-raised: #24352b;
+  --line: #456453;
+  --accent: #f4cc72;
+  --accent-soft: rgba(244, 204, 114, 0.64);
+  --accent-contrast: #211a0d;
+  --accent-hover: #ffdc8c;
+  --accent-focus: rgba(244, 204, 114, 0.2);
+  --accent-shadow: rgba(244, 204, 114, 0.2);
+  --timer-control-background: #18251e;
+  --reset-hover-text: #211a0d;
+  --control-background: rgba(24, 37, 30, 0.92);
+  --panel-background: rgba(24, 37, 30, 0.9);
+  --card-start: rgba(34, 57, 44, 0.96);
+  --card-end: rgba(24, 37, 30, 0.96);
+  --card-hover-start: #2d4938;
+  --card-hover-end: #1b2b22;
+  --card-hover-line: rgba(244, 204, 114, 0.76);
+  --text: #fffaf0;
+  --muted: #c1d0c6;
+  --danger: #ff8585;
+}
+
+html[data-theme="halloween"] {
+  --bg: #140f1d;
+  --ambient-glow: rgba(137, 79, 169, 0.16);
+  --surface: #21172d;
+  --surface-raised: #30203e;
+  --line: #5a416b;
+  --accent: #ff9d43;
+  --accent-soft: rgba(255, 157, 67, 0.68);
+  --accent-contrast: #241306;
+  --accent-hover: #ffb15e;
+  --accent-focus: rgba(255, 157, 67, 0.22);
+  --accent-shadow: rgba(255, 157, 67, 0.22);
+  --timer-control-background: #21172d;
+  --reset-hover-text: #241306;
+  --control-background: rgba(33, 23, 45, 0.92);
+  --panel-background: rgba(33, 23, 45, 0.9);
+  --card-start: rgba(48, 32, 62, 0.96);
+  --card-end: rgba(33, 23, 45, 0.96);
+  --card-hover-start: #3a2850;
+  --card-hover-end: #271a35;
+  --card-hover-line: rgba(255, 157, 67, 0.76);
+  --text: #fff7ec;
+  --muted: #c8b9d4;
+  --danger: #ff7770;
+}
+
+html[data-theme="carnival"] {
+  --bg: #171229;
+  --ambient-glow: rgba(255, 209, 102, 0.14);
+  --surface: #24183d;
+  --surface-raised: #352453;
+  --line: #62458b;
+  --accent: #ffd166;
+  --accent-soft: rgba(255, 209, 102, 0.68);
+  --accent-contrast: #241b08;
+  --accent-hover: #ffe08a;
+  --accent-focus: rgba(255, 209, 102, 0.22);
+  --accent-shadow: rgba(255, 209, 102, 0.22);
+  --timer-control-background: #24183d;
+  --reset-hover-text: #241b08;
+  --control-background: rgba(36, 24, 61, 0.92);
+  --panel-background: rgba(36, 24, 61, 0.9);
+  --card-start: rgba(55, 35, 83, 0.96);
+  --card-end: rgba(36, 24, 61, 0.96);
+  --card-hover-start: #412b63;
+  --card-hover-end: #2d1d49;
+  --card-hover-line: rgba(255, 209, 102, 0.76);
+  --text: #fffdf5;
+  --muted: #cfc5df;
+  --danger: #ff7e9d;
 }
 
 * {
@@ -40,7 +132,7 @@ body {
   height: 100%;
   min-height: 100%;
   background:
-    radial-gradient(ellipse at 50% -20%, rgba(240, 138, 60, 0.10), transparent 54%),
+    radial-gradient(ellipse at 50% -20%, var(--ambient-glow), transparent 54%),
     var(--bg);
   color: var(--text);
   font-family: Inter, "Segoe UI", Arial, sans-serif;
@@ -83,6 +175,11 @@ main.timer-stage {
   text-decoration: none;
 }
 
+.home-page .site-footer {
+  position: relative;
+  z-index: 1;
+}
+
 .footer-logo {
   position: fixed;
   right: 20px;
@@ -98,6 +195,740 @@ body::after {
   content: none;
 }
 
+html[data-theme="christmas"] body {
+  background:
+    radial-gradient(ellipse at 16% 24%, rgba(211, 166, 87, 0.1), transparent 38%),
+    radial-gradient(ellipse at 84% 76%, rgba(69, 108, 151, 0.18), transparent 42%),
+    linear-gradient(132deg, #10241f 0%, #101a29 58%, #101914 100%);
+}
+
+html[data-theme="halloween"] body {
+  background:
+    radial-gradient(ellipse at 9% 18%, rgba(255, 132, 45, 0.18), transparent 34%),
+    radial-gradient(ellipse at 92% 70%, rgba(149, 83, 196, 0.22), transparent 42%),
+    linear-gradient(145deg, #21152d, #110d1c 68%, #1b1225);
+}
+
+html[data-theme="carnival"] body {
+  background:
+    radial-gradient(ellipse at 7% 22%, rgba(255, 54, 158, 0.2), transparent 33%),
+    radial-gradient(ellipse at 92% 31%, rgba(35, 205, 190, 0.17), transparent 36%),
+    radial-gradient(ellipse at 74% 94%, rgba(255, 205, 76, 0.14), transparent 40%),
+    linear-gradient(135deg, #211438, #171229 55%, #10242d);
+}
+
+main.timer-stage {
+  position: relative;
+  z-index: 1;
+}
+
+.theme-effects {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+  contain: paint;
+}
+
+.theme-effects::before,
+.theme-effects::after {
+  position: absolute;
+  pointer-events: none;
+  content: "";
+}
+
+html[data-theme="christmas"] .theme-effects,
+html[data-theme="halloween"] .theme-effects,
+html[data-theme="carnival"] .theme-effects {
+  display: block;
+}
+
+.theme-art {
+  position: absolute;
+  display: none;
+  pointer-events: none;
+}
+
+html[data-theme="christmas"] .theme-art,
+html[data-theme="halloween"] .theme-art,
+html[data-theme="carnival"] .theme-art {
+  display: block;
+}
+
+html[data-theme="christmas"] .theme-effects::before {
+  top: 0;
+  left: -1%;
+  width: 102%;
+  height: 82px;
+  opacity: 0.78;
+  background:
+    linear-gradient(177deg, transparent 0 39px, rgba(194, 169, 117, 0.46) 40px 41px, transparent 42px),
+    radial-gradient(circle, #f8d98c 0 2px, rgba(248, 217, 140, 0.5) 3px 5px, transparent 9px) 18px 0 / 76px 70px repeat-x,
+    radial-gradient(circle, #cf5a51 0 2px, rgba(207, 90, 81, 0.45) 3px 5px, transparent 9px) 56px 9px / 76px 70px repeat-x,
+    radial-gradient(circle, #75a982 0 2px, rgba(117, 169, 130, 0.4) 3px 5px, transparent 9px) 94px 2px / 76px 70px repeat-x;
+  mask-image: linear-gradient(to bottom, #000 0 48%, transparent 100%);
+  animation: lights-breathe 5.2s ease-in-out -1.7s infinite alternate;
+}
+
+html[data-theme="halloween"] .theme-effects::before {
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 150px;
+  opacity: 0.28;
+  background:
+    repeating-radial-gradient(circle at 0 0, transparent 0 13px, rgba(215, 187, 238, 0.42) 14px 15px, transparent 16px 22px),
+    repeating-conic-gradient(from 2deg at 0 0, transparent 0deg 11deg, rgba(215, 187, 238, 0.38) 11.5deg 12.5deg, transparent 13deg 30deg);
+  mask-image: linear-gradient(135deg, #000 0 30%, transparent 75%);
+}
+
+html[data-theme="halloween"] .theme-effects::after {
+  bottom: -7vh;
+  left: -12%;
+  width: 124%;
+  height: 26vh;
+  opacity: 0.44;
+  background:
+    radial-gradient(ellipse at 20% 65%, rgba(128, 83, 168, 0.44), transparent 55%),
+    radial-gradient(ellipse at 70% 70%, rgba(218, 112, 52, 0.22), transparent 52%);
+  filter: blur(20px);
+  animation: low-mist 32s ease-in-out -11s infinite alternate;
+}
+
+html[data-theme="carnival"] .theme-effects::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 76px;
+  opacity: 0.52;
+  background:
+    conic-gradient(from 150deg at 50% 0, #f44b9a 0deg 60deg, transparent 61deg) 0 0 / 82px 72px repeat-x,
+    conic-gradient(from 150deg at 50% 0, #24c8b7 0deg 60deg, transparent 61deg) 41px 8px / 82px 72px repeat-x,
+    linear-gradient(180deg, rgba(247, 200, 89, 0.12), transparent 90%);
+  mask-image: linear-gradient(to bottom, #000 0 52%, transparent 100%);
+}
+
+html[data-theme="carnival"] .theme-effects::after {
+  right: -12vw;
+  bottom: -15vh;
+  width: 48vw;
+  height: 44vh;
+  opacity: 0.28;
+  background: radial-gradient(ellipse, rgba(247, 67, 163, 0.48), transparent 68%);
+  filter: blur(26px);
+}
+
+.theme-art--one::before,
+.theme-art--one::after,
+.theme-art--two::before,
+.theme-art--two::after,
+.theme-art--three::before,
+.theme-art--three::after {
+  position: absolute;
+  content: "";
+}
+
+html[data-theme="christmas"] .theme-effects::after {
+  top: 88px;
+  right: calc(7vw + 25px);
+  width: 25px;
+  height: 34px;
+  background:
+    radial-gradient(circle at 50% 87%, #a66e31 0 2px, transparent 2.5px),
+    linear-gradient(90deg, transparent 42%, rgba(255, 246, 202, 0.55) 48% 52%, transparent 58%),
+    linear-gradient(105deg, #9e6d32, #e6bf68 48%, #a77431);
+  clip-path: polygon(50% 0, 62% 5%, 72% 20%, 77% 55%, 91% 76%, 100% 84%, 65% 84%, 50% 100%, 35% 84%, 0 84%, 9% 76%, 23% 55%, 28% 20%, 38% 5%);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+  transform-origin: 50% -10%;
+  animation: ornament-sway 7s ease-in-out -2.6s infinite;
+}
+
+html[data-theme="christmas"] .theme-art--one {
+  bottom: 5vh;
+  left: 3vw;
+  width: 72px;
+  height: 122px;
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.22));
+}
+
+html[data-theme="christmas"] .theme-art--one::before {
+  top: 8%;
+  left: 2%;
+  width: 96%;
+  height: 80%;
+  background:
+    radial-gradient(circle at 35% 33%, #d77b68 0 2px, transparent 3px),
+    radial-gradient(circle at 68% 51%, #efd187 0 2px, transparent 3px),
+    radial-gradient(circle at 28% 72%, #d77b68 0 2px, transparent 3px),
+    linear-gradient(135deg, #477b58, #1d503f 65%, #173d36);
+  clip-path: polygon(50% 0, 61% 23%, 82% 31%, 68% 45%, 94% 57%, 72% 66%, 100% 81%, 59% 81%, 59% 100%, 41% 100%, 41% 81%, 0 81%, 28% 66%, 6% 57%, 32% 45%, 18% 31%, 39% 23%);
+}
+
+html[data-theme="christmas"] .theme-art--one::after {
+  top: 86%;
+  left: 43%;
+  width: 14%;
+  height: 14%;
+  background: #79563c;
+}
+
+html[data-theme="christmas"] .theme-art--two {
+  top: 91px;
+  right: 7vw;
+  width: 25px;
+  height: 34px;
+  background:
+    linear-gradient(90deg, transparent 42%, rgba(255, 246, 202, 0.55) 48% 52%, transparent 58%),
+    linear-gradient(105deg, #9e6d32, #e6bf68 48%, #a77431);
+  clip-path: polygon(50% 0, 62% 5%, 72% 20%, 77% 55%, 91% 76%, 100% 84%, 65% 84%, 50% 100%, 35% 84%, 0 84%, 9% 76%, 23% 55%, 28% 20%, 38% 5%);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.28));
+  transform-origin: 50% -10%;
+  animation: ornament-sway 7.6s ease-in-out -4.2s infinite;
+}
+
+html[data-theme="christmas"] .theme-art--two::before {
+  top: -4px;
+  left: 39%;
+  width: 22%;
+  height: 5px;
+  border-radius: 4px 4px 0 0;
+  background: #e6bf68;
+}
+
+html[data-theme="christmas"] .theme-art--two::after {
+  bottom: 10%;
+  left: 44%;
+  width: 12%;
+  height: 9%;
+  border-radius: 50%;
+  background: #a66e31;
+}
+
+html[data-theme="christmas"] .theme-art--three {
+  top: 36vh;
+  left: 8vw;
+  width: 19px;
+  height: 19px;
+  background: #f8d488;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  filter: drop-shadow(0 0 9px rgba(255, 220, 145, 0.55));
+  animation: star-spark 5.6s ease-in-out -2.2s infinite;
+}
+
+html[data-theme="halloween"] .theme-art--one {
+  bottom: 8vh;
+  left: 5vw;
+  width: 92px;
+  height: 70px;
+  border: 1px solid rgba(255, 201, 111, 0.68);
+  border-radius: 48% 48% 44% 44%;
+  background:
+    radial-gradient(ellipse at 31% 52%, #ffbd57 0 19%, transparent 42%),
+    radial-gradient(ellipse at 69% 52%, #f28a31 0 20%, transparent 43%),
+    linear-gradient(90deg, #bd542d, #ff9d38 28% 65%, #ca5a2c);
+  box-shadow: inset 0 -7px 12px rgba(91, 38, 43, 0.38), 0 0 28px rgba(255, 133, 52, 0.3);
+  animation: pumpkin-glow 5.5s ease-in-out -2s infinite alternate;
+}
+
+html[data-theme="halloween"] .theme-art--one::before {
+  top: 22px;
+  left: 17px;
+  width: 58px;
+  height: 34px;
+  background:
+    linear-gradient(135deg, transparent 43%, #472239 45% 58%, transparent 60%) 0 0 / 20px 18px no-repeat,
+    linear-gradient(225deg, transparent 43%, #472239 45% 58%, transparent 60%) 38px 0 / 20px 18px no-repeat,
+    radial-gradient(ellipse at 50% 0, #472239 0 58%, transparent 61%) 11px 22px / 38px 12px no-repeat;
+}
+
+html[data-theme="halloween"] .theme-art--one::after {
+  top: -13px;
+  left: 39px;
+  width: 16px;
+  height: 20px;
+  border-radius: 60% 10% 0 0;
+  background: linear-gradient(110deg, #607c42, #9aa85b 45%, #465d39);
+  transform: rotate(12deg);
+}
+
+html[data-theme="halloween"] .theme-art--two {
+  top: 17vh;
+  right: 8vw;
+  width: 60px;
+  height: 76px;
+  border: 1px solid rgba(255, 248, 226, 0.5);
+  border-radius: 48% 48% 38% 38%;
+  background: linear-gradient(140deg, #fff5dc, #d9e3e1);
+  clip-path: polygon(0 100%, 0 33%, 12% 13%, 30% 3%, 50% 0, 70% 3%, 88% 13%, 100% 33%, 100% 100%, 80% 88%, 60% 100%, 40% 88%, 20% 100%);
+  filter: drop-shadow(0 0 18px rgba(225, 228, 213, 0.2));
+  animation: ghost-float 6.8s ease-in-out -3s infinite;
+}
+
+html[data-theme="halloween"] .theme-art--two::before {
+  top: 29px;
+  left: 17px;
+  width: 7px;
+  height: 10px;
+  border-radius: 50%;
+  background: #48305b;
+  box-shadow: 19px 0 #48305b;
+}
+
+html[data-theme="halloween"] .theme-art--two::after {
+  top: 43px;
+  left: 26px;
+  width: 9px;
+  height: 8px;
+  border-radius: 50%;
+  background: #9c617f;
+}
+
+html[data-theme="halloween"] .theme-art--three {
+  top: 0;
+  left: 0;
+  width: 150px;
+  height: 150px;
+  opacity: 0.3;
+  background:
+    repeating-radial-gradient(circle at 0 0, transparent 0 13px, rgba(219, 194, 237, 0.48) 14px 15px, transparent 16px 22px),
+    repeating-conic-gradient(from 2deg at 0 0, transparent 0deg 11deg, rgba(219, 194, 237, 0.4) 11.5deg 12.5deg, transparent 13deg 30deg);
+  mask-image: linear-gradient(135deg, #000 0 30%, transparent 75%);
+}
+
+html[data-theme="carnival"] .theme-art--one {
+  top: 24vh;
+  right: 7vw;
+  width: 112px;
+  height: 58px;
+  border: 1px solid rgba(255, 237, 180, 0.62);
+  background: linear-gradient(115deg, #f43f91, #ffca57 48%, #20c9b9);
+  clip-path: polygon(0 18%, 15% 2%, 37% 19%, 50% 22%, 63% 19%, 85% 2%, 100% 18%, 88% 79%, 65% 100%, 50% 79%, 35% 100%, 12% 79%);
+  filter: drop-shadow(0 0 20px rgba(238, 81, 168, 0.35));
+  animation: mask-float 8s ease-in-out -3.2s infinite;
+}
+
+html[data-theme="carnival"] .theme-art--one::before {
+  top: 22px;
+  left: 24px;
+  width: 22px;
+  height: 13px;
+  border-radius: 50%;
+  background: #28163d;
+  box-shadow: 41px 0 #28163d;
+}
+
+html[data-theme="carnival"] .theme-art--one::after {
+  top: 4px;
+  left: 51px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff3bb;
+  box-shadow: 0 0 12px rgba(255, 233, 154, 0.9);
+}
+
+html[data-theme="carnival"] .theme-art--two {
+  bottom: 8vh;
+  left: 3vw;
+  width: 190px;
+  height: 110px;
+  opacity: 0.58;
+  background:
+    radial-gradient(ellipse at 35% 50%, transparent 48%, rgba(255, 75, 157, 0.9) 50% 53%, transparent 55%) 0 0 / 102px 100px no-repeat,
+    radial-gradient(ellipse at 65% 50%, transparent 48%, rgba(36, 209, 196, 0.9) 50% 53%, transparent 55%) 58px 8px / 102px 100px no-repeat;
+  transform: rotate(-12deg);
+  animation: streamer-sway 9s ease-in-out -4s infinite alternate;
+}
+
+html[data-theme="carnival"] .theme-art--three {
+  bottom: 22vh;
+  left: 7vw;
+  width: 22px;
+  height: 22px;
+  background: #f8cf69;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  filter: drop-shadow(0 0 12px rgba(255, 209, 102, 0.65));
+  animation: star-spark 4.1s ease-in-out -1.4s infinite;
+}
+
+html[data-theme="carnival"] body.home-page .theme-art--one {
+  top: 8vh;
+}
+
+html[data-theme="halloween"] body.home-page .theme-art--two {
+  top: 8vh;
+}
+
+.theme-particle {
+  position: absolute;
+  display: block;
+  z-index: -1;
+}
+
+html[data-theme="christmas"] .theme-particle {
+  top: -12vh;
+  left: var(--snow-x);
+  animation: seasonal-snowfall var(--duration) linear var(--delay) infinite;
+}
+
+html[data-theme="christmas"] .theme-particle::before {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  content: "";
+  background:
+    linear-gradient(0deg, transparent 46%, rgba(231, 244, 255, 0.8) 47% 53%, transparent 54%),
+    linear-gradient(60deg, transparent 46%, rgba(231, 244, 255, 0.8) 47% 53%, transparent 54%),
+    linear-gradient(120deg, transparent 46%, rgba(231, 244, 255, 0.8) 47% 53%, transparent 54%);
+  filter: drop-shadow(0 0 5px rgba(212, 236, 255, 0.42));
+}
+
+html[data-theme="christmas"] .theme-particle:nth-child(5n)::before {
+  background: #ffde91;
+  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
+  filter: drop-shadow(0 0 7px rgba(255, 222, 145, 0.5));
+}
+
+html[data-theme="halloween"] .theme-particle {
+  top: var(--y);
+  left: 0;
+  width: 38px;
+  height: 22px;
+  opacity: 0.27;
+  background: linear-gradient(145deg, #d8b5ed, #946bbd);
+  clip-path: polygon(0 20%, 19% 34%, 26% 0, 47% 25%, 50% 30%, 53% 25%, 74% 0, 81% 34%, 100% 20%, 86% 70%, 64% 57%, 50% 100%, 36% 57%, 14% 70%);
+  filter: drop-shadow(0 0 9px rgba(170, 114, 217, 0.55));
+  animation: seasonal-bats var(--duration) ease-in-out var(--delay) infinite;
+}
+
+html[data-theme="halloween"] .theme-particle:nth-child(2n) {
+  width: 27px;
+  height: 16px;
+  opacity: 0.2;
+}
+
+html[data-theme="halloween"] .theme-particle:not(.theme-particle--extra):nth-child(n + 12) {
+  display: none;
+}
+
+html[data-theme="carnival"] .theme-particle {
+  top: -10vh;
+  left: var(--x);
+  width: 9px;
+  height: 5px;
+  border-radius: 2px;
+  background: #ffd166;
+  opacity: 0.56;
+  animation: seasonal-confetti var(--duration) ease-in-out var(--delay) infinite;
+}
+
+html[data-theme="carnival"] .theme-particle:nth-child(2n) {
+  width: 6px;
+  height: 4px;
+}
+
+html[data-theme="carnival"] .theme-particle:nth-child(3n) {
+  width: 7px;
+  height: 7px;
+}
+
+html[data-theme="carnival"] .theme-particle:nth-child(4n) {
+  width: 3px;
+  height: 12px;
+  border-radius: 2px;
+}
+
+html[data-theme="carnival"] .theme-particle:nth-child(3n) {
+  border-radius: 50%;
+  background: #ff4da6;
+}
+
+html[data-theme="carnival"] .theme-particle:nth-child(3n + 1) {
+  background: #2ec4b6;
+}
+
+html[data-theme="carnival"] .theme-particle:nth-child(5n) {
+  background: #f08a3c;
+}
+
+@keyframes lights-breathe {
+  from {
+    opacity: 0.62;
+    filter: brightness(0.9);
+  }
+
+  to {
+    opacity: 0.9;
+    filter: brightness(1.14);
+  }
+}
+
+@keyframes low-mist {
+  from {
+    opacity: 0.3;
+    transform: translate3d(-2%, 0, 0) scale(1.02);
+  }
+
+  50% {
+    opacity: 0.46;
+    transform: translate3d(2%, -1vh, 0) scale(1.06);
+  }
+
+  to {
+    opacity: 0.34;
+    transform: translate3d(-1%, 0, 0) scale(1.03);
+  }
+}
+
+@keyframes ornament-sway {
+  from {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(3deg);
+  }
+
+  to {
+    transform: rotate(-4deg);
+  }
+}
+
+@keyframes star-spark {
+  from {
+    opacity: 0.58;
+    transform: scale(0.76) rotate(-8deg);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(5deg);
+  }
+
+  to {
+    opacity: 0.58;
+    transform: scale(0.76) rotate(-8deg);
+  }
+}
+
+@keyframes pumpkin-glow {
+  from {
+    filter: brightness(0.94);
+    transform: scale(0.99);
+  }
+
+  to {
+    filter: brightness(1.1);
+    transform: scale(1.02);
+  }
+}
+
+@keyframes ghost-float {
+  from {
+    transform: translate3d(0, 3px, 0) rotate(2deg);
+  }
+
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-2deg);
+  }
+
+  to {
+    transform: translate3d(0, 3px, 0) rotate(2deg);
+  }
+}
+
+@keyframes mask-float {
+  from {
+    transform: translate3d(0, 1px, 0) rotate(-2deg);
+  }
+
+  50% {
+    transform: translate3d(0, -4px, 0) rotate(2deg);
+  }
+
+  to {
+    transform: translate3d(0, 1px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes streamer-sway {
+  from {
+    transform: rotate(-12deg) translateX(-3px);
+  }
+
+  to {
+    transform: rotate(-7deg) translateX(4px);
+  }
+}
+
+@keyframes seasonal-snowfall {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(0);
+    opacity: 0;
+  }
+
+  12%,
+  82% {
+    opacity: 0.72;
+  }
+
+  to {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+    opacity: 0.12;
+  }
+}
+
+@keyframes seasonal-bats {
+  from {
+    transform: translate3d(calc(var(--x) - 12vw), 0, 0) rotate(-8deg);
+  }
+
+  48% {
+    transform: translate3d(calc(var(--x) + 45vw), -2vh, 0) rotate(5deg);
+  }
+
+  to {
+    transform: translate3d(calc(var(--x) + 112vw), 1vh, 0) rotate(-6deg);
+  }
+}
+
+@keyframes seasonal-confetti {
+  from {
+    transform: translate3d(0, -12vh, 0) rotate(0);
+    opacity: 0;
+  }
+
+  15%,
+  80% {
+    opacity: 0.65;
+  }
+
+  to {
+    transform: translate3d(var(--drift), 112vh, 0) rotate(var(--spin));
+    opacity: 0.14;
+  }
+}
+
+.theme-selector {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  left: auto;
+  z-index: 30;
+  width: 48px;
+}
+
+.theme-selector summary {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  min-height: 48px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--control-background);
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: border-color 0.2s, background-color 0.2s, color 0.2s, transform 0.2s;
+}
+
+.theme-selector summary::-webkit-details-marker {
+  display: none;
+}
+
+.theme-selector summary:hover,
+.theme-selector summary:focus-visible,
+.theme-selector[open] summary {
+  border-color: var(--accent);
+  background: var(--surface-raised);
+  color: var(--accent);
+}
+
+.theme-selector summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.theme-selector summary:hover {
+  transform: translateY(-1px);
+}
+
+.theme-selector-icon {
+  position: relative;
+  display: block;
+  width: 22px;
+  height: 22px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 30%, #f4cc72 0 2.5px, transparent 3px),
+    radial-gradient(circle at 68% 30%, #e66569 0 2.5px, transparent 3px),
+    radial-gradient(circle at 30% 68%, #69aa80 0 2.5px, transparent 3px),
+    radial-gradient(circle at 68% 68%, #7595d0 0 2.5px, transparent 3px);
+}
+
+.theme-selector-icon::after {
+  position: absolute;
+  right: -3px;
+  bottom: -1px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid var(--control-background);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  content: "";
+}
+
+.theme-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  gap: 4px;
+  width: 190px;
+  max-height: min(280px, calc(100vh - 110px));
+  overflow-y: auto;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.theme-option {
+  display: flex;
+  align-items: center;
+  min-height: 42px;
+  width: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 650;
+  text-align: left;
+  cursor: pointer;
+}
+
+.theme-option:hover,
+.theme-option:focus-visible,
+.theme-option[aria-pressed="true"] {
+  background: var(--surface-raised);
+  color: var(--accent);
+  outline: none;
+}
+
+.home-page .theme-selector {
+  top: 20px;
+}
+
 .back-button {
   position: absolute;
   top: 20px;
@@ -109,7 +940,7 @@ body::after {
   padding: 0 14px;
   border: 1px solid var(--line);
   border-radius: 999px;
-  background: rgba(25, 28, 31, 0.88);
+  background: var(--control-background);
   color: var(--text);
   font-size: 0.84rem;
   font-weight: 650;
@@ -225,7 +1056,7 @@ body::after {
   height: 44px;
   display: grid;
   place-items: center;
-  background: rgba(25, 28, 31, 0.88);
+  background: var(--control-background);
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 50%;
@@ -263,7 +1094,7 @@ input[type="number"] {
 
 input[type="number"]:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(240, 138, 60, 0.16);
+  box-shadow: 0 0 0 3px var(--accent-focus);
 }
 
 .hidden {
@@ -277,7 +1108,7 @@ input[type="number"]:focus {
   font-weight: 750;
   letter-spacing: 0.08em;
   background: var(--accent);
-  color: #21170f;
+  color: var(--accent-contrast);
   border: 1px solid var(--accent);
   border-radius: 999px;
   cursor: pointer;
@@ -288,8 +1119,8 @@ input[type="number"]:focus {
 .start-button:hover,
 .start-button:focus-visible {
   transform: translateY(-1px);
-  background: #ff9b50;
-  box-shadow: 0 8px 24px rgba(240, 138, 60, 0.18);
+  background: var(--accent-hover);
+  box-shadow: 0 8px 24px var(--accent-shadow);
 }
 
 .error-message {
@@ -397,6 +1228,64 @@ input[type="number"]:focus {
     font-size: 0.7rem;
   }
 
+  .theme-selector {
+    top: 16px;
+    right: 68px;
+    left: auto;
+    width: 44px;
+  }
+
+  .theme-selector summary {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .theme-menu {
+    width: 174px;
+  }
+
+  .home-page .theme-selector {
+    top: 12px;
+    right: 12px;
+    left: auto;
+    width: 44px;
+  }
+
+  html[data-theme="carnival"] body.home-page .theme-art--one {
+    display: none;
+  }
+
+  html[data-theme="halloween"] body.home-page .theme-art {
+    display: none;
+  }
+
+  html[data-theme="carnival"] body.home-page .theme-art--two,
+  html[data-theme="carnival"] body.home-page .theme-art--three {
+    display: none;
+  }
+
+  html[data-theme="christmas"] .theme-art--one {
+    bottom: 8vh;
+    left: 2vw;
+    width: 52px;
+    height: 88px;
+  }
+
+  html[data-theme="christmas"] .theme-art--two {
+    top: 91px;
+    right: 5vw;
+    width: 20px;
+    height: 28px;
+  }
+
+  html[data-theme="christmas"] .theme-art--three {
+    top: 37vh;
+    left: 6vw;
+    width: 16px;
+    height: 16px;
+  }
+
   .footer-logo {
     position: static;
     width: 104px;
@@ -448,5 +1337,42 @@ input[type="number"]:focus {
   #timerPaused {
     bottom: 8%;
     font-size: clamp(1rem, 4vw, 1.4rem);
+  }
+}
+
+@media (max-width: 315px) {
+  .theme-selector {
+    width: 44px;
+  }
+
+  .theme-selector summary {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .theme-menu {
+    width: min(174px, calc(100vw - 24px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .theme-effects::before,
+  .theme-effects::after,
+  .theme-art,
+  .theme-art::before,
+  .theme-art::after {
+    animation: none !important;
+  }
+
+  .theme-particle {
+    display: none !important;
   }
 }

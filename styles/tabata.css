@@ -220,7 +220,7 @@
   padding: 28px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: rgba(25, 28, 31, 0.84);
+  background: var(--panel-background);
 }
 
 .row {

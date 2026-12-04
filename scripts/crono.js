@@ -72,13 +72,14 @@ window.addEventListener("DOMContentLoaded", () => {
     document.body.addEventListener("click", (event) => {
         const clickedReset = event.target.closest("#resetBtn");
         const clickedFullscreen = event.target.closest(".fullscreen-button");
-        if (clickedReset || clickedFullscreen) return;
+        const clickedMenu = event.target.closest(".mode-selector, .theme-selector");
+        if (clickedReset || clickedFullscreen || clickedMenu) return;
         toggleCrono();
     });
 
     document.addEventListener("keydown", (event) => {
         if (event.code === "Space" || event.key === " ") {
-            if (event.target.closest("button, a, input, select, textarea, [contenteditable='true']")) return;
+            if (event.target.closest("button, a, input, select, textarea, summary, [contenteditable='true']")) return;
             event.preventDefault();
             toggleCrono();
         }

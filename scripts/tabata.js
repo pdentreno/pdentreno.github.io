@@ -78,6 +78,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     document.body.addEventListener("click", (event) => {
       if (!state.preCountdownActive && !state.phaseActive) return;
+      if (event.target.closest(".mode-selector, .theme-selector")) return;
       if (
         event.target.closest("button") ||
         event.target.closest("a") ||
@@ -90,7 +91,7 @@ window.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("keydown", (event) => {
       if (!state.preCountdownActive && !state.phaseActive) return;
       if (event.code !== "Space") return;
-      if (event.target.closest("button, a, input, select, textarea, [contenteditable='true']")) return;
+      if (event.target.closest("button, a, input, select, textarea, summary, [contenteditable='true']")) return;
       event.preventDefault();
       togglePause();
     });

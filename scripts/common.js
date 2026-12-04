@@ -228,7 +228,7 @@ function formatTime(h, m, s) {
     return `${String(m).padStart(2, "0")}:${seconds}`;
   }
 
-  return seconds;
+  return String(s);
 }
 
 function formatCountdownValue(value, pad = false) {

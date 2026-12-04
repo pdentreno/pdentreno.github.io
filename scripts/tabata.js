@@ -245,7 +245,7 @@ window.addEventListener("DOMContentLoaded", () => {
         state.preCountdownActive = false;
         state.preCountdownPaused = false;
         playSound(sounds.go);
-        elements.timeDisplay.textContent = "00:00:00";
+        elements.timeDisplay.textContent = formatTime(0, 0, 0);
         state.preCountdownResolve();
         return;
       }
@@ -299,7 +299,7 @@ window.addEventListener("DOMContentLoaded", () => {
     }
 
     elements.phaseDisplay.textContent = "FINALIZADO";
-    elements.timeDisplay.textContent = "00:00:00";
+    elements.timeDisplay.textContent = formatTime(0, 0, 0);
     elements.editBtn.classList.add("hidden");
     playSound(sounds.finish);
   }

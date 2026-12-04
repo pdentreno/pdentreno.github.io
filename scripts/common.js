@@ -218,7 +218,17 @@ function playSound(sound) {
 }
 
 function formatTime(h, m, s) {
-  return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  const seconds = String(s).padStart(2, "0");
+
+  if (h > 0) {
+    return `${String(h).padStart(2, "0")}:${String(m).padStart(2, "0")}:${seconds}`;
+  }
+
+  if (m > 0) {
+    return `${String(m).padStart(2, "0")}:${seconds}`;
+  }
+
+  return seconds;
 }
 
 function formatCountdownValue(value, pad = false) {

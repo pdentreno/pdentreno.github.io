@@ -62,6 +62,7 @@ window.addEventListener("DOMContentLoaded", () => {
     document.body.addEventListener("click", (event) => {
       if (!state.preCountdownActive && !state.timerActive) return;
       if (event.target.closest(".mode-selector, .theme-selector")) return;
+      if (event.target.closest("#editOverlay")) return;
       if (
         event.target.closest("button") ||
         event.target.closest("a") ||
@@ -113,6 +114,7 @@ window.addEventListener("DOMContentLoaded", () => {
 
     elements.setup.classList.add("hidden");
     elements.countdownScreen.classList.remove("hidden");
+    elements.editBtn.classList.remove("hidden");
 
     startCountdown(10, normalized.hours, normalized.minutes, normalized.seconds);
   }
@@ -129,15 +131,20 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function openEditOverlay() {
-    if (!state.timerActive) return;
+    if (!state.timerActive && !state.preCountdownActive) return;
     if (state.editOverlayOpen) {
       closeEditOverlay();
       return;
     }
 
-    const hours = Math.floor(state.timerTotal / 3600);
-    const minutes = Math.floor((state.timerTotal % 3600) / 60);
-    const seconds = state.timerTotal % 60;
+    const total = state.timerActive
+      ? state.timerTotal
+      : state.preCountdownParams.h * 3600 +
+        state.preCountdownParams.m * 60 +
+        state.preCountdownParams.s;
+    const hours = Math.floor(total / 3600);
+    const minutes = Math.floor((total % 3600) / 60);
+    const seconds = total % 60;
 
     elements.editHours.value = hours;
     elements.editMinutes.value = minutes;
@@ -168,8 +175,16 @@ window.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    state.timerTotal = total;
-    updateDisplay(state.timerTotal);
+    if (state.preCountdownActive) {
+      state.preCountdownParams = {
+        h: normalized.hours,
+        m: normalized.minutes,
+        s: normalized.seconds,
+      };
+    } else {
+      state.timerTotal = total;
+      updateDisplay(state.timerTotal);
+    }
     closeEditOverlay(true);
   }
 

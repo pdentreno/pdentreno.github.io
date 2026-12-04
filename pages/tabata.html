@@ -62,7 +62,7 @@
         <span class="suffix"></span>
       </div>
 
-      <div class="row">
+      <div class="row row-centered">
         <label class="label" for="restSetsInput">Des. series</label>
         <input type="number" id="restSetsInput" min="0" placeholder="0">
         <span class="suffix">segundos</span>
@@ -79,28 +79,31 @@
     ========================== -->
     <div id="timerScreen" class="hidden">
 
-      <div class="edit-panel hidden" id="editOverlay">
-        <div class="edit-row">
-          <div class="edit-field">
-            <label for="editWork">Trabajo</label>
-            <input type="number" min="1" id="editWork" placeholder="segundos">
-          </div>
-          <div class="edit-field">
-            <label for="editRest">Descanso</label>
-            <input type="number" min="0" id="editRest" placeholder="segundos">
-          </div>
-          <div class="edit-field">
-            <label for="editRounds">Rondas</label>
-            <input type="number" min="1" id="editRounds" placeholder="0">
-          </div>
-          <div class="edit-field">
-            <label for="editSets">Series</label>
-            <input type="number" min="1" id="editSets" placeholder="0">
-          </div>
-          <div class="edit-field">
-            <label for="editRestSets">Des. series</label>
-            <input type="number" min="0" id="editRestSets" placeholder="segundos">
-          </div>
+      <div class="form edit-panel hidden" id="editOverlay">
+        <div class="row">
+          <label class="label" for="editWork">Trabajo</label>
+          <input type="number" min="1" id="editWork" placeholder="0">
+          <span class="suffix">segundos</span>
+        </div>
+        <div class="row">
+          <label class="label" for="editRest">Descanso</label>
+          <input type="number" min="0" id="editRest" placeholder="0">
+          <span class="suffix">segundos</span>
+        </div>
+        <div class="row">
+          <label class="label" for="editRounds">Rondas</label>
+          <input type="number" min="1" id="editRounds" placeholder="0">
+          <span class="suffix"></span>
+        </div>
+        <div class="row">
+          <label class="label" for="editSets">Series</label>
+          <input type="number" min="1" id="editSets" placeholder="0">
+          <span class="suffix"></span>
+        </div>
+        <div class="row row-centered">
+          <label class="label" for="editRestSets">Des. series</label>
+          <input type="number" min="0" id="editRestSets" placeholder="0">
+          <span class="suffix">segundos</span>
         </div>
         <div class="edit-actions">
           <button class="start-button" id="confirmEditBtn">Guardar</button>

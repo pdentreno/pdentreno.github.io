@@ -79,6 +79,7 @@ window.addEventListener("DOMContentLoaded", () => {
     document.body.addEventListener("click", (event) => {
       if (!state.preCountdownActive && !state.phaseActive) return;
       if (event.target.closest(".mode-selector, .theme-selector")) return;
+      if (event.target.closest("#editOverlay")) return;
       if (
         event.target.closest("button") ||
         event.target.closest("a") ||
@@ -133,10 +134,10 @@ window.addEventListener("DOMContentLoaded", () => {
 
     state.isRunning = true;
     state.currentWorkout = { work, rest, rounds, sets, restSets };
+    elements.editBtn.classList.remove("hidden");
 
     startPreCountdown()
       .then(() => {
-        elements.editBtn.classList.remove("hidden");
         return runWorkout();
       })
       .finally(() => {
@@ -157,7 +158,7 @@ window.addEventListener("DOMContentLoaded", () => {
   }
 
   function openEditOverlay() {
-    if (!state.isRunning || state.preCountdownActive) return;
+    if (!state.isRunning) return;
     if (state.editOverlayOpen) {
       closeEditOverlay();
       return;

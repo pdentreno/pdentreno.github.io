@@ -159,7 +159,7 @@ function setupThemeEffects() {
 }
 
 if (document.body) {
-  document.body.classList.toggle("home-page", /(^|\/)home\.html$/.test(location.pathname));
+  document.body.classList.toggle("home-page", /(?:^|\/)(?:index\.html)?$/.test(location.pathname));
   setupThemeEffects();
   setupThemeSelector();
 }

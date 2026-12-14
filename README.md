@@ -30,12 +30,11 @@ No hay dependencias ni paso de compilación. Desde la carpeta raíz del proyecto
 python3 -m http.server 8000
 ```
 
-Abre <http://localhost:8000/> en el navegador. La ruta raíz carga `index.html`, que contiene la estructura de la aplicación; `home.html` es la portada con los accesos a los modos. Para detener el servidor, pulsa `Ctrl+C` en la terminal.
+Abre <http://localhost:8000/> en el navegador. La ruta raíz carga `index.html`, que contiene la portada y los accesos a los modos. Para detener el servidor, pulsa `Ctrl+C` en la terminal.
 
 ## Estructura del proyecto
 
-- `index.html`: estructura de entrada de la aplicación.
-- `home.html`: portada y selección del modo.
+- `index.html`: portada y selección del modo.
 - `pages/`: pantallas del reloj, intervalos, AMRAP y cronómetro.
 - `scripts/`: lógica compartida y lógica específica de cada modo.
 - `styles/`: estilos compartidos, temas visuales y estilos por pantalla.

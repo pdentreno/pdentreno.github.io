@@ -254,25 +254,9 @@ html[data-theme="carnival"] .theme-effects {
   pointer-events: none;
 }
 
-html[data-theme="christmas"] .theme-art,
 html[data-theme="halloween"] .theme-art,
 html[data-theme="carnival"] .theme-art {
   display: block;
-}
-
-html[data-theme="christmas"] .theme-effects::before {
-  top: 0;
-  left: -1%;
-  width: 102%;
-  height: 82px;
-  opacity: 0.78;
-  background:
-    linear-gradient(177deg, transparent 0 39px, rgba(194, 169, 117, 0.46) 40px 41px, transparent 42px),
-    radial-gradient(circle, #f8d98c 0 2px, rgba(248, 217, 140, 0.5) 3px 5px, transparent 9px) 18px 0 / 76px 70px repeat-x,
-    radial-gradient(circle, #cf5a51 0 2px, rgba(207, 90, 81, 0.45) 3px 5px, transparent 9px) 56px 9px / 76px 70px repeat-x,
-    radial-gradient(circle, #75a982 0 2px, rgba(117, 169, 130, 0.4) 3px 5px, transparent 9px) 94px 2px / 76px 70px repeat-x;
-  mask-image: linear-gradient(to bottom, #000 0 48%, transparent 100%);
-  animation: lights-breathe 5.2s ease-in-out -1.7s infinite alternate;
 }
 
 html[data-theme="halloween"] .theme-effects::before {
@@ -333,104 +317,62 @@ html[data-theme="carnival"] .theme-effects::after {
   content: "";
 }
 
-html[data-theme="christmas"] .theme-effects::after {
-  top: 132px;
-  right: calc(7vw + 39px);
-  width: 31px;
-  height: 39px;
-  background:
-    radial-gradient(ellipse at 34% 22%, rgba(255, 255, 224, 0.72), transparent 23%),
-    linear-gradient(90deg, rgba(99, 60, 25, 0.42), transparent 24% 38%, rgba(255, 246, 204, 0.72) 48% 53%, transparent 66%, rgba(111, 66, 24, 0.35)),
-    linear-gradient(180deg, #f3d583 0%, #c38b3c 43%, #f1cf75 73%, #a66e31 78% 84%, #e7c06b 89%, #9b652e 100%);
-  clip-path: polygon(50% 0, 63% 4%, 72% 14%, 77% 31%, 79% 62%, 89% 76%, 100% 84%, 100% 90%, 0 90%, 0 84%, 11% 76%, 21% 62%, 23% 31%, 28% 14%, 37% 4%);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
-  transform-origin: 50% -10%;
-  animation: ornament-sway 7s ease-in-out -2.6s infinite;
+.christmas-art {
+  position: absolute;
+  display: none;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
 }
 
-html[data-theme="christmas"] .theme-art--one {
-  bottom: 5vh;
-  left: 3vw;
-  width: 86px;
-  height: 145px;
-  background:
-    linear-gradient(rgba(255, 242, 188, 0.9), rgba(255, 242, 188, 0.9)) 50% 1% / 2px 13px no-repeat,
-    linear-gradient(rgba(255, 242, 188, 0.9), rgba(255, 242, 188, 0.9)) 50% 5% / 13px 2px no-repeat,
-    radial-gradient(circle at 50% 5%, #fff4bd 0 2px, rgba(255, 212, 111, 0.52) 3px, transparent 8px);
-  filter: drop-shadow(0 8px 13px rgba(0, 0, 0, 0.3));
+html[data-theme="christmas"] .christmas-art {
+  display: block;
 }
 
-html[data-theme="christmas"] .theme-art--one::before {
-  top: 10%;
-  left: 1%;
-  width: 98%;
-  height: 76%;
-  background:
-    radial-gradient(circle at 34% 25%, #fff1c1 0 0.8px, #df6558 1.7px 3px, rgba(112, 42, 42, 0.48) 3.5px, transparent 5px),
-    radial-gradient(circle at 67% 39%, #fff4c4 0 0.8px, #f1c96e 1.7px 3px, rgba(126, 84, 37, 0.48) 3.5px, transparent 5px),
-    radial-gradient(circle at 38% 52%, #edffff 0 0.8px, #82bdc5 1.7px 3px, rgba(36, 82, 83, 0.5) 3.5px, transparent 5px),
-    radial-gradient(circle at 69% 67%, #fff1c1 0 0.8px, #df6558 1.7px 3px, rgba(112, 42, 42, 0.48) 3.5px, transparent 5px),
-    radial-gradient(circle at 45% 80%, #fff4c4 0 0.8px, #f1c96e 1.7px 3px, rgba(126, 84, 37, 0.48) 3.5px, transparent 5px),
-    linear-gradient(154deg, transparent 0 37%, rgba(247, 211, 128, 0.78) 38% 39%, transparent 40%),
-    linear-gradient(25deg, transparent 0 55%, rgba(247, 211, 128, 0.68) 56% 57%, transparent 58%),
-    linear-gradient(112deg, #6e9a5c 0%, #37754d 35%, #20583f 68%, #123d32 100%);
-  clip-path: polygon(50% 0, 57% 13%, 77% 20%, 67% 28%, 88% 35%, 75% 43%, 96% 51%, 81% 59%, 100% 69%, 72% 69%, 72% 80%, 61% 80%, 61% 100%, 39% 100%, 39% 80%, 28% 80%, 28% 69%, 0 69%, 19% 59%, 4% 51%, 25% 43%, 12% 35%, 33% 28%, 23% 20%, 43% 13%);
+html[data-theme="christmas"] .christmas-art--garland {
+  top: 0;
+  left: 50%;
+  width: 108vw;
+  height: clamp(100px, 13vw, 170px);
+  object-fit: cover;
+  object-position: center;
+  transform: translateX(-50%);
 }
 
-html[data-theme="christmas"] .theme-art--one::after {
-  top: 85%;
-  left: 42%;
-  width: 16%;
-  height: 15%;
-  border-radius: 1px 1px 3px 3px;
-  background: linear-gradient(90deg, #68422e, #a8794b 48%, #69452e);
-  box-shadow: inset 2px 0 rgba(255, 224, 162, 0.16);
+html[data-theme="christmas"] body:not(.home-page) .christmas-art--garland {
+  top: 90px;
 }
 
-html[data-theme="christmas"] .theme-art--two {
-  top: 132px;
-  right: 7vw;
-  width: 31px;
-  height: 39px;
-  background:
-    radial-gradient(ellipse at 34% 22%, rgba(255, 255, 224, 0.72), transparent 23%),
-    linear-gradient(90deg, rgba(99, 60, 25, 0.42), transparent 24% 38%, rgba(255, 246, 204, 0.72) 48% 53%, transparent 66%, rgba(111, 66, 24, 0.35)),
-    linear-gradient(180deg, #f3d583 0%, #c38b3c 43%, #f1cf75 73%, #a66e31 78% 84%, #e7c06b 89%, #9b652e 100%);
-  clip-path: polygon(50% 0, 63% 4%, 72% 14%, 77% 31%, 79% 62%, 89% 76%, 100% 84%, 100% 90%, 0 90%, 0 84%, 11% 76%, 21% 62%, 23% 31%, 28% 14%, 37% 4%);
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.32));
-  transform-origin: 50% -10%;
-  animation: ornament-sway 7.6s ease-in-out -4.2s infinite;
+html[data-theme="christmas"] .christmas-art--tree {
+  bottom: 2vh;
+  left: 1vw;
+  width: clamp(140px, 16vw, 230px);
+  max-height: 42vh;
 }
 
-html[data-theme="christmas"] .theme-art--two::before {
-  top: -5px;
-  left: 38%;
-  width: 24%;
-  height: 7px;
-  border: 1px solid rgba(255, 239, 184, 0.62);
-  border-radius: 5px 5px 1px 1px;
-  background: linear-gradient(90deg, #a76e2d, #f8dc91 48%, #b47a34);
-  box-shadow: 0 -3px 0 -1px #e8dcb9;
+html[data-theme="christmas"] .christmas-art--bells {
+  top: 180px;
+  right: 3vw;
+  width: clamp(86px, 10vw, 145px);
+  max-height: 20vh;
 }
 
-html[data-theme="christmas"] .theme-art--two::after {
-  bottom: 7%;
-  left: 43%;
-  width: 14%;
-  height: 11%;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f5d992, #a66e31 72%);
+html[data-theme="christmas"] body:not(.home-page) .christmas-art--bells {
+  top: 270px;
 }
 
-html[data-theme="christmas"] .theme-art--three {
-  top: 36vh;
-  left: 8vw;
-  width: 19px;
-  height: 19px;
-  background: #f8d488;
-  clip-path: polygon(50% 0, 61% 38%, 100% 50%, 61% 62%, 50% 100%, 39% 62%, 0 50%, 39% 38%);
-  filter: drop-shadow(0 0 9px rgba(255, 220, 145, 0.55));
-  animation: star-spark 5.6s ease-in-out -2.2s infinite;
+html[data-theme="christmas"] .christmas-art--santa {
+  top: 55vh;
+  right: 2vw;
+  width: clamp(100px, 15vw, 210px);
+  max-height: 37vh;
+}
+
+html[data-theme="christmas"] .christmas-art--wise-men {
+  top: 34vh;
+  left: 2vw;
+  width: clamp(110px, 16vw, 235px);
+  max-height: 37vh;
 }
 
 html[data-theme="christmas"] .page-title span {
@@ -795,18 +737,6 @@ html[data-theme="carnival"] .theme-particle:nth-child(5n) {
   background: #f08a3c;
 }
 
-@keyframes lights-breathe {
-  from {
-    opacity: 0.62;
-    filter: brightness(0.9);
-  }
-
-  to {
-    opacity: 0.9;
-    filter: brightness(1.14);
-  }
-}
-
 @keyframes low-mist {
   from {
     opacity: 0.3;
@@ -821,20 +751,6 @@ html[data-theme="carnival"] .theme-particle:nth-child(5n) {
   to {
     opacity: 0.34;
     transform: translate3d(-1%, 0, 0) scale(1.03);
-  }
-}
-
-@keyframes ornament-sway {
-  from {
-    transform: rotate(-4deg);
-  }
-
-  50% {
-    transform: rotate(3deg);
-  }
-
-  to {
-    transform: rotate(-4deg);
   }
 }
 
@@ -1405,34 +1321,6 @@ input[type="number"]:focus {
     display: none;
   }
 
-  html[data-theme="christmas"] .theme-art--one {
-    bottom: 8vh;
-    left: 2vw;
-    width: 62px;
-    height: 104px;
-  }
-
-  html[data-theme="christmas"] .theme-effects::after {
-    top: 132px;
-    right: calc(5vw + 30px);
-    width: 23px;
-    height: 29px;
-  }
-
-  html[data-theme="christmas"] .theme-art--two {
-    top: 132px;
-    right: 5vw;
-    width: 23px;
-    height: 29px;
-  }
-
-  html[data-theme="christmas"] .theme-art--three {
-    top: 37vh;
-    left: 6vw;
-    width: 16px;
-    height: 16px;
-  }
-
   .footer-logo {
     position: static;
     width: 104px;
@@ -1484,6 +1372,70 @@ input[type="number"]:focus {
   #timerPaused {
     bottom: 8%;
     font-size: clamp(1rem, 4vw, 1.4rem);
+  }
+}
+
+@media (max-width: 1150px) {
+  html[data-theme="christmas"] body.home-page .christmas-art--santa,
+  html[data-theme="christmas"] body.home-page .christmas-art--wise-men {
+    display: none;
+  }
+}
+
+@media (max-width: 850px) {
+  html[data-theme="christmas"] body:not(.home-page) .christmas-art--bells,
+  html[data-theme="christmas"] .christmas-art--santa,
+  html[data-theme="christmas"] .christmas-art--wise-men {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) and (min-width: 851px) {
+  html[data-theme="christmas"] .christmas-art--wise-men {
+    width: 15vw;
+  }
+}
+
+@media (max-height: 700px) and (min-width: 851px) {
+  html[data-theme="christmas"] .christmas-art--santa,
+  html[data-theme="christmas"] .christmas-art--wise-men {
+    display: none;
+  }
+
+  html[data-theme="christmas"] .christmas-art--tree {
+    width: min(14vw, 190px);
+    max-height: 30vh;
+  }
+}
+
+@media (max-width: 600px) {
+  html[data-theme="christmas"] .christmas-art--garland {
+    width: 108vw;
+    height: 100px;
+  }
+
+  html[data-theme="christmas"] body:not(.home-page) .christmas-art--garland {
+    top: 118px;
+    height: 90px;
+  }
+
+  html[data-theme="christmas"] .christmas-art--santa,
+  html[data-theme="christmas"] .christmas-art--wise-men {
+    display: none;
+  }
+
+  html[data-theme="christmas"] .christmas-art--tree {
+    bottom: 3vh;
+    left: 0;
+    width: 82px;
+    max-height: 22vh;
+  }
+
+  html[data-theme="christmas"] .christmas-art--bells {
+    top: 108px;
+    right: 1vw;
+    width: 58px;
+    max-height: 12vh;
   }
 }
 

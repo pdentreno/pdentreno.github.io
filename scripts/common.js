@@ -9,6 +9,14 @@ const THEMES = [
   { id: "carnival", label: "Carnaval" }
 ];
 
+const CHRISTMAS_DECORATIONS = [
+  { id: "garland", file: "guirnalda.png" },
+  { id: "tree", file: "arbol.png" },
+  { id: "bells", file: "campanas.png" },
+  { id: "santa", file: "papa-noel.png" },
+  { id: "wise-men", file: "reyes-magos.png" }
+];
+
 const THEME_PARTICLES = [
   { x: 2, snowX: 4, y: 7, duration: 18, delay: -6, drift: -1, size: 0.65, spin: 280 },
   { x: 98, snowX: 11, y: 14, duration: 27, delay: -18, drift: 1.5, size: 0.9, spin: 420 },
@@ -137,6 +145,16 @@ function setupThemeEffects() {
     const art = document.createElement("span");
     art.className = `theme-art theme-art--${decoration}`;
     effects.appendChild(art);
+  });
+
+  CHRISTMAS_DECORATIONS.forEach((decoration) => {
+    const image = document.createElement("img");
+    image.className = `christmas-art christmas-art--${decoration.id}`;
+    image.src = new URL(`../images/navidad/${decoration.file}`, document.currentScript.src).href;
+    image.alt = "";
+    image.loading = "lazy";
+    image.decoding = "async";
+    effects.appendChild(image);
   });
 
   THEME_PARTICLES.forEach((particleSettings) => {

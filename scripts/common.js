@@ -10,11 +10,11 @@ const THEMES = [
 ];
 
 const CHRISTMAS_DECORATIONS = [
-  { id: "garland", file: "guirnalda.png" },
+  // { id: "garland", file: "guirnalda.png" },
   { id: "tree", file: "arbol.png" },
-  { id: "bells", file: "campanas.png" },
-  { id: "santa", file: "papa-noel.png" },
-  { id: "wise-men", file: "reyes-magos.png" }
+  { id: "bells", file: "campanas.png" }
+  // { id: "santa", file: "papa-noel.png" },
+  // { id: "wise-men", file: "reyes-magos.png" }
 ];
 
 const THEME_PARTICLES = [

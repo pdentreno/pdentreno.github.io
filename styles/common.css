@@ -870,7 +870,7 @@ html[data-theme="carnival"] .theme-particle:nth-child(5n) {
 }
 
 .theme-selector {
-  position: fixed;
+  position: absolute;
   top: 72px;
   right: 20px;
   left: auto;
